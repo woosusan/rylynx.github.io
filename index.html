@@ -1,132 +1,49 @@
-<!DOCTYPE html>
-<html lang="zh-CN">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Rylynx 官方网站</title>
-  <style>
-    body {
-      margin: 0;
-      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-      background-color: #f4f6f8;
-      color: #333;
-    }
-    header {
-      background-color: #2c3e50;
-      color: white;
-      padding: 15px 30px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    nav a {
-      color: white;
-      text-decoration: none;
-      margin-left: 20px;
-      font-weight: bold;
-    }
-    nav a:hover {
-      color: #1abc9c;
-    }
-    .hero {
-      text-align: center;
-      padding: 100px 20px;
-      background: linear-gradient(135deg, #1abc9c, #16a085);
-      color: white;
-    }
-    .hero h1 {
-      font-size: 3em;
-      margin-bottom: 20px;
-    }
-    .hero p {
-      font-size: 1.2em;
-      margin-bottom: 30px;
-    }
-    .hero a.button {
-      display: inline-block;
-      padding: 12px 30px;
-      background-color: white;
-      color: #16a085;
-      border-radius: 5px;
-      font-weight: bold;
-      text-decoration: none;
-      transition: 0.3s;
-    }
-    .hero a.button:hover {
-      background-color: #1abc9c;
-      color: white;
-    }
-    section {
-      padding: 60px 20px;
-      max-width: 1000px;
-      margin: 0 auto;
-    }
-    h2 {
-      text-align: center;
-      margin-bottom: 40px;
-      color: #2c3e50;
-    }
-    .links a {
-      display: inline-block;
-      margin: 10px 20px;
-      padding: 10px 20px;
-      background-color: #16a085;
-      color: white;
-      border-radius: 5px;
-      text-decoration: none;
-      transition: 0.3s;
-    }
-    .links a:hover {
-      background-color: #1abc9c;
-    }
-    footer {
-      text-align: center;
-      padding: 20px;
-      background-color: #2c3e50;
-      color: white;
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <div class="logo"><strong>Rylynx</strong></div>
-    <nav>
-      <a href="#about">关于我们</a>
-      <a href="#products">产品展示</a>
-      <a href="#contact">联系我们</a>
-      <a href="https://github.com/yourusername" target="_blank">GitHub</a>
-    </nav>
-  </header>
-
-  <div class="hero">
-    <h1>欢迎来到 Rylynx</h1>
-    <p>创新科技，让生活更智能</p>
-    <a href="#about" class="button">了解更多</a>
-  </div>
-
-  <section id="about">
-    <h2>关于我们</h2>
-    <p style="text-align:center;">Rylynx 致力于为客户提供高质量的产品和服务。我们的团队拥有丰富的经验和无限创意。</p>
-  </section>
-
-  <section id="products">
-    <h2>产品展示</h2>
-    <div class="links" style="text-align:center;">
-      <a href="#">产品 A</a>
-      <a href="#">产品 B</a>
-      <a href="#">产品 C</a>
-    </div>
-  </section>
-
-  <section id="contact">
-    <h2>联系我们</h2>
-    <p style="text-align:center;">邮箱：info@rylynx.com | 电话：123-456-7890</p>
-    <p style="text-align:center;">地址：某某城市，某某街道</p>
-  </section>
-
-  <footer>
-    &copy; 2025 Ryly
-nx 公司版权所有
-  </footer>
-</body>
-</html>
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RYLYNX · 小游戏、工具与数据作品</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1120px,92%);background:#faf9f3;color:#173d34;font:16px/1.5 system-ui,"Microsoft YaHei",sans-serif}header,nav,footer,.line,.convert{display:flex;align-items:center;justify-content:space-between}header{padding:26px 0}a{color:inherit;text-decoration:none}nav{gap:clamp(12px,3vw,38px);font-weight:600;font-size:15px}nav a:hover{text-decoration:underline;text-underline-offset:6px}.logo{font:1000 25px Arial;letter-spacing:-1px;display:flex;align-items:center;gap:9px}.hero,article{border-radius:28px;overflow:hidden;position:relative}.hero{background:linear-gradient(112deg,#dcf3d7,#a1e1c6);isolation:isolate;padding:clamp(34px,5vw,68px)}.art{position:absolute;height:100%;right:0;bottom:0;z-index:-1}small{font:bold 12px/1.6 monospace;letter-spacing:2px}h1{font-size:clamp(42px,5.3vw,72px);line-height:1.16;letter-spacing:-.055em;margin:22px 0 16px}p{margin:0 0 26px;color:#36554d}.play{display:inline-flex;gap:32px;background:#123e33;color:white;padding:15px 26px;border-radius:40px;font-weight:bold}.play:hover,button:hover{background:#285d4d}main{display:grid;gap:20px;grid-template-columns:1fr 1fr;margin-top:20px}article{padding:32px;background:#ffedcb;min-width:0}article+article{background:#e6e8fb;color:#29395e}h2{margin:6px 0;font-size:28px}article p{font-size:15px;margin-bottom:18px}select,input,button{font:inherit;border:0;border-radius:12px;color:inherit;padding:10px;background:#ffffffb3}button{cursor:pointer;background:#173d34;color:white;min-width:44px}select{max-width:100%}.convert{margin-top:12px;gap:9px}.convert>*{min-width:0}label,.result{flex:1;font-size:14px}input,output{display:block;width:100%;font-weight:700;font-size:22px;margin-top:5px}output{overflow-wrap:anywhere;padding:10px 0}.convert button{min-width:44px;margin-top:24px}footer{padding:28px 0;font-size:13px}summary{cursor:pointer;font-weight:bold}details{font-size:14px}#plot{display:block;width:100%;height:116px}article:target,.hero:target{outline:3px solid #397e69;outline-offset:3px}
+@media(max-width:950px){.art{right:-80px}.hero{padding:36px}.hero p{max-width:290px}article{padding:22px}}
+@media(max-width:800px){main{grid-template-columns:1fr}.art{height:auto;width:min(100%,470px);right:0}.hero{padding:30px 26px min(53vw,244px)}.hero p{margin-bottom:18px;max-width:none}.logo{font-size:20px;gap:4px}nav{font-size:13px}header{padding:18px 0}.logo svg{width:28px}h1{margin:12px 0}.play{padding:11px 20px}}
+@media(max-width:380px){header{flex-wrap:wrap;gap:12px}nav{width:100%}}
+</style></head><body>
+<header><a class="logo" href="/"><svg width="36" height="36" viewBox="0 0 40 40" aria-hidden="true"><path fill="#163f34" d="M2 1L14 9Q20 7 26 9L38 1 35 25 20 38 5 25Z"/><path stroke="#dbf995" stroke-width="4" d="M9 17l7 4m15-4-7 4"/></svg>RYLYNX</a><nav><a href="#games">小游戏</a><a href="#tools">实用工具</a><a href="#projects">数据作品</a></nav></header>
+<section class="hero" id="games">
+<svg class="art" viewBox="0 0 580 380" aria-hidden="true">
+<defs>
+<g id="b"><rect x="-119" y="0" width="238" height="55" rx="11" fill="#9d5428"/><rect x="-114" y="4" width="228" height="44" rx="7" fill="#ed9b43"/><path d="M-108 10H108M-108 40H108" stroke="#ffda82" stroke-width="8" stroke-linecap="round"/><path d="M-95 25H100" stroke-dasharray="4 20" stroke-width="16" stroke="#ba692e"/></g>
+<g id="eye"><ellipse rx="18" ry="25" transform="rotate(33)"/><circle r="7" cy="-4" fill="white"/><circle r="4" cy="-3"/></g>
+<g id="leaf"><path d="M0 0Q-12-44-69-45Q-53-4 0 0" fill="#418864"/><path d="M0 0Q26-39 56-21Q32 4 0 0" fill="#67a755"/></g></defs>
+<circle cx="411" cy="120" r="87" fill="#fff3bb"/><path fill="#94c8a4" d="M0 380Q98 111 219 245T490 211Q555 105 615 172V400Z"/><path fill="#559e80" d="M0 390Q150 193 300 322Q449 155 580 281V410Z"/>
+<path stroke="#32795e" stroke-width="15" stroke-dasharray="57 4" d="M552 395L510 47M499 390L559 159"/><use href="#leaf" x="515" y="102"/><use href="#leaf" x="528" y="212"/><use href="#leaf" x="126" y="324"/>
+<use href="#b" x="299" y="340"/><use href="#b" x="267" y="290"/><use href="#b" x="289" y="240"/>
+<g transform="translate(288 176) rotate(-7)" fill="#253532">
+<circle cx="-72" cy="-59" r="32"/><circle cx="72" cy="-59" r="32"/>
+<rect x="-101" y="-82" width="202" height="153" rx="76" fill="#fffdf0" stroke="#253532" stroke-width="6"/>
+<use href="#eye" x="-42" y="-8"/><use href="#eye" x="-42" y="-8" transform="scale(-1 1)"/>
+<ellipse cy="8" rx="9" ry="6"/><path d="M-13 18Q0 34 13 18" fill="none" stroke="#253532" stroke-width="4" stroke-linecap="round"/>
+<ellipse cx="-69" cy="17" rx="14" ry="8" fill="#ffafa0"/><ellipse cx="69" cy="17" rx="14" ry="8" fill="#ffafa0"/>
+<use href="#leaf" x="0" y="-80"/></g>
+<g fill="#253532"><ellipse cx="226" cy="243" rx="24" ry="17"/><ellipse cx="349" cy="243" rx="24" ry="17"/></g>
+<path fill="#fffdec" d="M135 105l6 19 18 6-18 6-6 19-6-19-18-6 18-6ZM426 176l5 14 14 5-14 5-5 14-5-14-14-5 14-5Z"/></svg>
+<small>01 / 小游戏大厅</small><h1>熊猫叠叠笼</h1><p>轻点屏幕，或按空格放下蒸笼。<br>接住得 1 分，完美对齐得 3 分。</p><a class="play" href="/games/panda/">开始游戏 <span>▶</span></a></section>
+<main>
+<article id="tools"><small>02 / 实用工具</small><h2>中美单位换算</h2><p>选好单位，输入数字就能换算。</p>
+<select id="unit" aria-label="换算类型"><option>温度</option><option>长度</option><option>重量</option><option>距离</option><option>面积</option></select>
+<div class="convert"><label><span id="from"></span><input id="num" type="number" step="any" value="72"></label><button id="swap" aria-label="交换单位">⇄</button><div class="result"><span id="to"></span><output id="answer" for="num unit"></output></div></div></article>
+<article id="projects"><small>03 / 数据分析作品</small><h2>离群值如何影响回归线？</h2><p>切换红色样本，观察直线斜率的变化。</p>
+<div class="line"><label><input style="display:inline;width:auto" id="outlier" type="checkbox" checked> 加入离群值</label><strong id="slope"></strong></div>
+<svg id="plot" viewBox="0 0 350 110" role="img" aria-label="示例散点图与最小二乘回归线"></svg>
+<details><summary>查看示例数据</summary>x 为 1 到 7，y 依次为 2、4、3、6、7、7、9。加入的点为 (9, 1)。这个点远离其余样本，且低于原来的趋势线，因此会拉低斜率。</details></article>
+</main><footer>© RYLYNX<a href="#">返回顶部 ↑</a></footer>
+<script>
+const el=id=>document.getElementById(id),u=el('unit'),n=el('num'),sets=[['华氏 °F','摄氏 °C',5/9,32],['英寸 in','厘米 cm',2.54,0],['磅 lb','千克 kg',.45359237,0],['英里 mi','公里 km',1.609344,0],['平方英尺 ft²','平方米 m²',.09290304,0]]
+let rev=false
+function change(){let [a,b,k,d]=sets[u.selectedIndex],v=n.valueAsNumber;el('from').textContent=rev?b:a;el('to').textContent=rev?a:b;let val=rev?v/k+d:(v-d)*k;el('answer').value=Number.isFinite(val)?val.toLocaleString('en-US',{maximumFractionDigits:4}):'—';return val}
+n.oninput=change;u.onchange=()=>{rev=false;change()};el('swap').onclick=()=>{let v=change();rev=!rev;n.value=Number.isFinite(v)?+v.toPrecision(12):'';change()};change()
+function draw(){let pts=[2,4,3,6,7,7,9].map((y,i)=>[i+1,y]);if(el('outlier').checked)pts.push([9,1])
+let sum=f=>pts.reduce((s,[x,y])=>s+f(x,y),0),mx=sum(x=>x)/pts.length,my=sum((x,y)=>y)/pts.length,m=sum((x,y)=>(x-mx)*(y-my))/sum(x=>(x-mx)**2),b=my-m*mx
+el('slope').textContent='斜率 '+m.toFixed(2)
+el('plot').innerHTML=[0,3,6,9].map(y=>'<path stroke="#c5cbe7" d="M18 '+(99-y*9)+'H338"/>').join('')+'<path stroke="#5765c7" stroke-width="3" d="M18 '+(99-b*9)+'L333 '+(99-(9*m+b)*9)+'"/>'+pts.map(([x,y])=>'<circle cx="'+(18+x*35)+'" cy="'+(99-y*9)+'" r="5" fill="'+(x===9?'#dc4941':'#29395e')+'"/>').join('')}
+el('outlier').onchange=draw;draw()
+</script></body></html>
