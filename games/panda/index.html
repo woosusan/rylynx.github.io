@@ -65,7 +65,7 @@ function panda(x,y){
  for(let i of [-1,1]){
  oval(x+i*14,y-22,8,10,ink,-i*.5);oval(x+i*13,y-24,2.5,3,'white')
  oval(x+i*23,y-13,5,3,'#ffab90');oval(x+i*20,y,9,6,ink)}
- oval(x,y-16,4,3,ink);label('ᴗ',y-10,12)
+ oval(x,y-16,4,3,ink);label('ᴗ',y-10,12,ink,x)
  oval(x+7,y-47,11,4,'#498358',-.52);oval(x-5,y-47,8,4,'#71ab54',.6)
 }
 function height(){return 560-34*Math.min(9,stack.length)}
