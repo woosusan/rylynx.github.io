@@ -1,0 +1,100 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>熊猫叠叠笼</title><style>body{margin:0;overflow:hidden}canvas{display:block;width:100vw;height:100vh;touch-action:none}</style><canvas></canvas><script>
+(()=>{
+const adUnitId=''
+const mini=typeof document==='undefined'&&typeof wx!=='undefined',canvas=mini?wx.createCanvas():document.querySelector('canvas'),c=canvas.getContext('2d')
+let s,X,Y,best=0,score,stack,w,x,v,state,used,tip,until,last,ad,particles
+const ink='#362c28',cream='#fff7de'
+try{best=Number(mini?wx.getStorageSync('pandaBest'):localStorage.pandaBest)||0}catch(e){}
+function resize(){
+ const a=mini?wx.getSystemInfoSync():window,W=mini?a.windowWidth:a.innerWidth,H=mini?a.windowHeight:a.innerHeight,d=Math.min(3,a.pixelRatio||a.devicePixelRatio||1)
+ canvas.width=W*d;canvas.height=H*d;s=Math.min(W/360,H/700);X=(W-360*s)/2;Y=(H-700*s)/2
+ c.scale(d,d);c.translate(X,Y);c.scale(s,s)
+}
+resize()
+function reset(){score=0;stack=[{x:85,w:190}];used=false;tip='';particles=[];next()}
+function next(){w=stack[stack.length-1].w;x=stack.length%2?8:352-w;v=(x===8?1:-1)*Math.min(330,110+stack.length*10);state='play'}
+reset()
+function say(t){tip=t;until=Date.now()+950}
+function drop(){
+ const a=stack[stack.length-1],perfect=Math.abs(x-a.x)<=7
+ if(perfect)x=a.x
+ const l=Math.max(x,a.x),r=Math.min(x+w,a.x+a.w)
+ if(r-l<8){state='end';tip='';return}
+ stack.push({x:l,w:r-l});score+=perfect?3:1
+ if(perfect)say('巴适！完美对齐  +3')
+ else tip=''
+ for(let i=0;i<15;i++)particles.push({x:perfect?l+w*Math.random():x<a.x?l:r,y:height()+30,vx:Math.random()*150-75,vy:-Math.random()*150,t:.55})
+ if(score>best){best=score;try{if(mini)wx.setStorageSync('pandaBest',best);else localStorage.pandaBest=best}catch(e){}}
+ next()
+}
+function revive(){used=true;const a=stack[stack.length-1];if(a.w<140){a.x=Math.max(8,Math.min(212,a.x+a.w/2-70));a.w=140};next();say('蒸笼加宽啦')}
+function fail(){state='end';say('广告暂不可用')}
+function reward(){
+ if(!mini||!adUnitId)return revive()
+ state='wait'
+ try{
+ if(!ad){ad=wx.createRewardedVideoAd({adUnitId});ad.onClose(res=>{if(state!=='wait')return;if(res&&res.isEnded)revive();else state='end'})}
+ ad.show().catch(()=>ad.load().then(()=>ad.show())).catch(fail)
+ }catch(e){fail()}
+}
+function tap(px,py){
+ let u=(px-X)/s,h=(py-Y)/s
+ if(state==='play')return drop()
+ if(state==='pause'){state='play';return}
+ if(state!=='end'||u<62||u>298)return
+ if(h>=410&&h<=462)reset()
+ else if(!used&&h>=340&&h<=392)reward()
+}
+function pause(){if(state==='play')state='pause'}
+if(mini){wx.onTouchStart(e=>tap(e.touches[0].clientX,e.touches[0].clientY));wx.onHide(pause)}
+else{window.onresize=resize;canvas.onpointerdown=e=>tap(e.clientX,e.clientY);document.onvisibilitychange=()=>{if(document.hidden)pause()};window.onkeydown=e=>{if(e.code==='Space'&&!e.repeat)tap(X+180*s,Y+435*s)}}
+function box(x,y,w,h,r,f){
+ r=Math.min(w/2,h/2,r);c.fillStyle=f;c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.fill()
+}
+function oval(x,y,w,h,f,angle=0){c.save();c.translate(x,y);c.rotate(angle);c.scale(w,h);c.fillStyle=f;c.beginPath();c.arc(0,0,1,0,7);c.fill();c.restore()}
+function label(t,y,size,f=ink,x=180){c.fillStyle=f;c.font='bold '+size+'px sans-serif';c.textAlign='center';c.textBaseline='middle';c.fillText(t,x,y)}
+function basket(a,y,b){
+ const {x,w}=a
+ box(x,y,w,35,5,'#773e26');box(x+2,y+2,w-4,29,4,b?'#ffb345':'#dfa05a')
+ for(let i=8;i<w-4;i+=13)box(x+i,y+9,2,15,1,'#b8743b')
+ box(x+1,y+2,w-2,6,3,'#ffd991');box(x+1,y+24,w-2,4,2,'#ffc870')
+}
+function panda(x,y){
+ for(let i of [-1,1])oval(x+i*23,y-35,11,11,ink)
+ oval(x,y-20,34,26,ink);oval(x,y-20,32,24,cream)
+ for(let i of [-1,1]){
+ oval(x+i*14,y-22,8,10,ink,-i*.5);oval(x+i*13,y-24,2.5,3,'white')
+ oval(x+i*23,y-13,5,3,'#ffab90');oval(x+i*20,y,9,6,ink)}
+ oval(x,y-16,4,3,ink);label('ᴗ',y-10,12)
+ oval(x+7,y-47,11,4,'#498358',-.52);oval(x-5,y-47,8,4,'#71ab54',.6)
+}
+function height(){return 560-34*Math.min(9,stack.length)}
+function frame(){
+ const t=Date.now(),dt=Math.min(.04,(t-last)/1000||0);last=t
+ if(state==='play'){x+=v*dt;if(x<8||x+w>352){x=Math.max(8,Math.min(352-w,x));v=-v}}
+ const g=c.createLinearGradient(0,0,0,630);g.addColorStop(0,'#94d9ce');g.addColorStop(1,'#fff2c7');box(-1000,-1000,2360,2700,0,g)
+ oval(277,244,49,49,'#fff3bb')
+ for(let i=0;i<3;i++)for(let j=-3;j<6;j++)oval(j*165+80*i,580+i*53,127,245+65*Math.cos(j*7+i),['#abd6b7','#79b69b','#448775'][i])
+ for(let i of [15,345]){for(let j=0;j<6;j++){box(i-5,310+54*j,10,52,4,'#39775e');for(let k of [-1,1])oval(i+17*k,310+54*j,24,5,'#39775e',k*-.7)}}
+ label('熊猫叠叠笼',64,29);label('得分  '+score+'     ·     最高  '+best,106,17)
+ const y=height()
+ for(let i=0;i<Math.min(11,stack.length);i++)basket(stack[stack.length-1-i],y+34*(i+1))
+ box(-1000,595,2360,1100,0,'#285e51');box(-1000,595,2360,9,0,'#183f39')
+ if(state==='play'||state==='pause'){basket({x,w},y,true);panda(x+w/2,y)}
+ for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=430*dt;p.t-=dt;oval(p.x,p.y,3,5,'#ffce51',p.t*9)}
+ particles=particles.filter(p=>p.t>0)
+ label('点一下，放蒸笼',634,21,cream);label('对齐得 3 分  ·  接住得 1 分',667,14,'#bce5cf')
+ if(state!=='play'){
+ box(-1000,-1000,2360,2700,0,'rgba(20,43,36,.55)')
+ box(33,188,294,320,25,cream);panda(180,190)
+ label(state==='pause'?'歇口气':state==='wait'?'加载广告中…':'叠了 '+(stack.length-1)+' 层！',242,28)
+ label('得分 '+score+'   ·   最高 '+best,293,18)
+ if(state==='end'&&!used){box(62,340,236,52,20,'#ffcc66');label(mini&&adUnitId?'看完广告加宽复活':'免费加宽复活一次',366,17)}
+ if(state!=='wait'){box(62,410,236,52,20,'#246653');label(state==='pause'?'继续玩':'再来一局',436,18,cream)}
+ }
+ if(t<until)label(tip,145,18,'#9e3927')
+ requestAnimationFrame(frame)
+}
+frame()
+})()
+</script></html>
